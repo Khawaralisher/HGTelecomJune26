@@ -1,0 +1,71 @@
+# =====================================================================
+#  hg.com.pk — .htaccess  (Round 2, December 2026)
+#
+#  !! MERGE BEFORE UPLOADING !!
+#  The live server's own .htaccess was not available when this file was
+#  written. Do NOT let this file overwrite the server copy blindly:
+#  copy every existing line from the server's .htaccess into the
+#  "EXISTING SERVER RULES" section below (cPanel / PHP handler lines,
+#  redirects, and the .dc.html MIME rule), then delete the line
+#  "HG-MERGE-PENDING" and upload. make-deploy-zip.ps1 warns while that
+#  line is still here.
+#  HG-MERGE-PENDING
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# 1. Hide private and hidden files (Step 1b)
+#    .git, .gitignore, .env, .svn and .DS_Store anywhere in the site
+#    answer "404 Not Found", as if they were never there.
+#    (.htaccess itself is already protected by Apache.)
+# ---------------------------------------------------------------------
+RedirectMatch 404 /\.(git|gitignore|env|svn|DS_Store)
+
+#    Working files that used to be on the server and are no longer part
+#    of the site. Delete them from the server too; this is a safety net.
+RedirectMatch 404 ^/(README\.md|\.thumbnail|tools/|screenshots/|uploads/)
+RedirectMatch 404 \.(md|zip|ps1|docx)$
+
+# ---------------------------------------------------------------------
+# 2. Branded "page not found" page (Step 1e)
+# ---------------------------------------------------------------------
+ErrorDocument 404 /404.html
+
+# ---------------------------------------------------------------------
+# 3. Page components (*.dc.html) must be served as HTML.
+#    Keep the server's own version of this rule if it differs.
+# ---------------------------------------------------------------------
+<FilesMatch "\.dc\.html$">
+  ForceType text/html
+</FilesMatch>
+AddDefaultCharset UTF-8
+
+# ---------------------------------------------------------------------
+# 4. Security headers (SEC-02)
+#    HSTS deliberately has NO includeSubDomains: hg.com.pk has Microsoft
+#    365 and other subdomains that are not hosted here.
+#
+#    Content-Security-Policy, built from an audit of what the site loads:
+#    - everything (scripts, styles, fonts, images, page components) is
+#      served from this domain;
+#    - the only outside call is the contact forms posting to Web3Forms;
+#    - 'unsafe-eval' is required: the page runtime (support.js) builds
+#      each component's script with new Function() in the browser;
+#    - 'unsafe-inline' is for STYLES only: the pages use inline style=""
+#      attributes and the runtime injects <style> tags. Inline SCRIPTS
+#      stay blocked.
+#    - no iframes, plugins or embeds are used, so they are all blocked.
+# ---------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self'; frame-src 'none'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests"
+</IfModule>
+
+# =====================================================================
+#  EXISTING SERVER RULES — paste the live server's .htaccess lines here
+#  (keep cPanel-generated blocks exactly as they are).
+# =====================================================================
+

@@ -628,7 +628,7 @@ Additionally validated: every `data-dc-script` logic block parses through `new F
 | B - Location indicator, ARIA state, SVGs | **DONE** | `aria-current` wired, breadcrumb rebuilt, both disclosures + Escape, 59/59 SVGs `aria-hidden` + `focusable="false"`. B5 CLOSED: social links restored with real URLs; Privacy Policy and Terms pages built - see 9.6, 9.7 |
 | C - Motion and reduced-motion | **DONE** | Global CSS block, JS guards, marquee wrap-fallback, 2.2.2 pause control |
 | D - Colour contrast | **DONE** | D1 tokens, D2 focus ring, D3 inline styles. D4 hero scrim narrowed. +1 token `--color-brand-on-dark` added in review |
-| E - Forms | **BLOCKED** | Decision 1 - Web3Forms, later |
+| E - Forms | **DONE (7 deferred)** | Web3Forms wired both forms (E1). E2-E6 completed 23 Sep 2026 - see 9.9. E7 (Careers CV upload) deliberately deferred, separate scope decision |
 | F - Images of text and alt text | NOT STARTED | Not in this session's scope |
 | G - Text spacing resilience | **DONE** | 13 controls to `min-height`, 6 cards un-clipped. G2 was a false positive - already capped |
 | H - AAA tier | NOT STARTED | Optional; recommend separate engagement |
@@ -665,14 +665,10 @@ not mistaken for completed work. Nothing below has been confirmed in a real brow
 
 ## 9.5 Carried forward - open items
 
-1. **Package E / Decision 1 - Web3Forms.** Until this lands, both forms still show
-   *"Thank you for reaching out - We've received your enquiry and will get back to you soon"*
-   while discarding the submission. The six controls also remain programmatically
-   unlabelled (zero `id`, `for`, `name`, `aria-label`), which is a **Level A** failure of
-   1.3.1 and 4.1.2 independent of the endpoint.
-   **When wiring Web3Forms, do these together:** the `name` attributes are a prerequisite for
-   Web3Forms serialisation anyway, so labelling and endpoint are one job, not two.
-   Remaining sub-tasks: section 5, Package E items 2-7.
+1. ~~**Package E / Decision 1 - Web3Forms.**~~ **RESOLVED 23 Sep 2026.** See 9.9. Endpoint
+   wired, both forms fully labelled, field-level validation, focus management and echo-back
+   all implemented. Only **item 7 (Careers CV upload)** remains open - a functional/scope
+   decision, not an accessibility defect, so it is not gating anything.
 2. **Package F** - two genuine images-of-text failures (`explore-voice-internet.webp`,
    `fibre-network-map.webp`) and seven incorrect or fragmentary alt texts.
 3. **Package I** - nginx header snippet, `server_tokens off;`, DNSSEC DS record.
@@ -933,3 +929,46 @@ Read 9.3 for the status board. In priority order:
 
 Run `node tools/verify-a11y.js` before and after any further change. It exits non-zero on
 failure, so it can gate a commit.
+
+## 9.9 Session 2 - 23 September 2026 - Package E closed out
+
+**Starting point.** The user wired Web3Forms directly (commit `5a05d30` "footer and contact
+forms working") — `GetInTouch.dc.html` and `SiteFooter.dc.html` gained a real `fetch` to
+`https://api.web3forms.com/submit`, `sending`/`sent`/`error` state, a `role="alert"` error
+banner and a `botcheck` honeypot. This closed Decision 1 / Package E item 1. It did **not**
+touch items 2-7, and did not update this file's status board (still read "BLOCKED" after the
+endpoint was already live).
+
+**What this session found on inspection.** Item 1 was real and correct - both forms submit and
+the site no longer discards enquiries. But `name` attributes were the only accessibility-shaped
+change; the six controls still had no `id`/`for`/`autocomplete`, there was no per-field error
+identification, the success panel had no `role="status"` or focus management (the original
+2.4.3 defect, reproduced against a now-genuine success), no echo-back/reset control existed,
+and the two forms sharing Contact/Careers still had no distinguishing accessible name.
+
+**Work done, both `GetInTouch.dc.html` and `SiteFooter.dc.html`:**
+
+| Item | Change |
+|---|---|
+| E2 | `id`/`for` pairs (`git-name`/`git-email`/`git-message`, `foot-name`/`foot-email`/`foot-message`), `autocomplete="name"` / `"email"` / `"off"`. GetInTouch's three visible `<label>`s now have `for`; SiteFooter's placeholder-only fields gained real `<label class="hg-visually-hidden">` elements (visible placeholder unchanged) rather than relying on placeholder text alone. |
+| E3 | Client-side `validate(form)` on submit (required + email-shape check) sets per-field `aria-invalid` and a persistent `aria-describedby` target (`*-error` divs, always present in the DOM so the id reference never dangles, empty/`display:none` until populated) with `role="alert"`. Invalid submissions never reach Web3Forms; focus moves to the first invalid field. Per-field errors clear on `onChange`. |
+| E4 | Success panel is now `role="status"` with `tabIndex="-1"` and a `React.createRef()` (`successRef`); `componentDidUpdate` moves focus to it the moment `sent` flips true - the exact focus-loss bug from the original audit (2.4.3) is fixed for the real success case. |
+| E5 | Submitted `{name, email, message}` are captured into state right before `form.reset()` and echoed inside the success panel, plus a "Send another enquiry" button (`sendAnother`) that resets `sent`/`submitted` so the form re-appears empty. This is the proportionate response to ACC-04/11/16 the plan called for instead of a review-before-submit wizard. |
+| E6 | GetInTouch's `<form>` carries `aria-labelledby="hg-git-heading"` ("Send us an enquiry"); SiteFooter's `<form>` carries `aria-labelledby="hg-foot-heading"` (new id on the existing "Get in touch" div). On Contact and Careers, where both forms render on the same page, they now have distinct accessible names. |
+| E7 | **Deliberately not done.** CV/résumé upload for Careers needs a decision on where the file goes (Web3Forms supports file fields on paid plans; free tier does not) - a scope/cost question for the client, not a code change to make unilaterally. |
+
+**Verification.** `node tools/verify-a11y.js` — **223 passed, 0 failed** (unchanged; the harness
+was never extended to check Package E's form-labelling requirements, so this run confirms no
+regression elsewhere, not new coverage). Tag balance manually re-checked for `div`/`label`/
+`button`/`form` in both files (36/36, 3/3, 2/2, 1/1 in GetInTouch; 31/31, 3/3, 2/2, 1/1 in
+SiteFooter). Both embedded `data-dc-script` blocks re-parsed successfully through `new
+Function()` with a stubbed `DCLogic`/`React.createRef` harness, confirming no syntax errors in
+the class-field/lifecycle-method additions (`componentDidUpdate`, `successRef`, `validate`,
+`clearFieldError`).
+
+**Not yet done, still needed:**
+- Load both pages in a real browser and submit each form end-to-end against the live Web3Forms
+  key - this session verified markup and logic statically, not runtime behaviour.
+- Test with a screen reader that the success announcement, the per-field errors and the
+  reset flow all read sensibly (§6 Phase 4 verification step).
+- Package E7 (CV upload) needs a client decision before any implementation.

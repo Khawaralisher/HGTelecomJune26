@@ -3,6 +3,13 @@
    Display/Headings: Inter   •   Body/UI: Source Sans 3
    Mono (data, IDs, code): JetBrains Mono
    ============================================================ */
+/* Text-size control (A- / A / A+ in the site footer).
+   Every font-size in the pages is written as
+   calc(<size> * var(--hg-font-scale, 1)), so 1 = the designed sizes.
+   support.js sets the saved value on <html> before first render. */
+:root { --hg-font-scale: 1; }
+html { font-size: calc(100% * var(--hg-font-scale)); }
+
 :root {
   /* Families */
   --font-heading: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found — HG Telecommunication</title>
+<!-- Static on purpose: this page is served for ANY missing address, at any
+     folder depth, so every link below is root-relative ("/...") and it does
+     not depend on the page runtime (support.js) to appear. -->
+<link rel="icon" type="image/png" href="/assets/logo/hg-monogram-green.png">
+<link rel="stylesheet" href="/_ds/hg-communication-design-system-e7295788-beb5-450f-a12b-213eea38d73b/styles.css">
+<style>
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--surface-card); color:var(--text-body); font-family:var(--font-body); }
+  .hg404-wrap{ max-width:1200px; margin:0 auto; padding:0 24px; }
+  /* Header — same look as SiteHeader.dc.html */
+  .hg404-header{ position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--border-subtle); }
+  .hg404-header .hg404-wrap{ min-height:74px; padding-top:14px; padding-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .hg404-logo{ display:inline-flex; align-items:center; border-radius:6px; }
+  .hg404-logo img{ height:34px; width:auto; display:block; }
+  .hg404-nav{ display:flex; flex-wrap:wrap; align-items:center; gap:2px; padding:5px; background:var(--neutral-50); border:1px solid var(--border-interactive); border-radius:999px; }
+  .hg404-nav a{ display:inline-flex; align-items:center; padding:9px 16px; border-radius:999px; font-family:var(--font-heading); font-weight:600; font-size:14.5px; letter-spacing:0.01em; color:var(--text-heading); text-decoration:none; white-space:nowrap; }
+  .hg404-nav a:hover{ background:var(--green-50); color:var(--green-800); }
+  /* Message */
+  .hg404-main{ padding:clamp(64px,10vw,120px) 0; text-align:center; }
+  .hg404-code{ display:inline-flex; align-items:center; gap:9px; padding:7px 14px; background:var(--color-brand-subtle); border-radius:999px; font-family:var(--font-heading); font-weight:600; font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--color-brand-press); }
+  .hg404-code span{ width:7px; height:7px; border-radius:50%; background:var(--color-brand); }
+  .hg404-main h1{ font-family:var(--font-heading); font-weight:800; font-size:clamp(32px,5vw,52px); line-height:1.08; letter-spacing:-0.03em; color:var(--text-strong); margin:22px 0 0; }
+  .hg404-main p{ font-size:17px; line-height:1.7; max-width:560px; margin:18px auto 0; }
+  .hg404-actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:32px; }
+  .hg404-btn{ display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:14px 28px; border-radius:10px; font-family:var(--font-heading); font-weight:600; font-size:15.5px; text-decoration:none; }
+  .hg404-btn-primary{ background:var(--color-brand-text); color:#fff; }
+  .hg404-btn-primary:hover{ background:var(--green-800); }
+  .hg404-btn-secondary{ border:1px solid var(--border-interactive); color:var(--text-heading); background:#fff; }
+  .hg404-btn-secondary:hover{ background:var(--neutral-50); }
+  /* Footer — same look as SiteFooter.dc.html (condensed) */
+  .hg404-footer{ background:var(--surface-inverse); color:var(--text-on-dark-muted); }
+  .hg404-footer .hg404-wrap{ padding-top:40px; padding-bottom:32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; }
+  .hg404-footer img{ height:34px; width:auto; display:block; }
+  .hg404-footer nav{ display:flex; flex-wrap:wrap; gap:24px; }
+  .hg404-footer a{ color:var(--text-on-dark-muted); text-decoration:none; font-size:14.5px; }
+  .hg404-footer a:hover{ color:#fff; }
+  .hg404-copy{ width:100%; padding-top:20px; border-top:1px solid rgba(255,255,255,0.12); font-size:13.5px; }
+</style>
+</head>
+<body>
+<header class="hg404-header">
+  <a href="#main-content" class="hg-skip-link">Skip to main content</a>
+  <div class="hg404-wrap">
+    <a class="hg404-logo" href="/"><img src="/assets/logo/hg-logo-lockup-light.png" alt="HG Telecommunication — home"></a>
+    <nav class="hg404-nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/About.dc.html">About</a>
+      <a href="/Services.dc.html">Services</a>
+      <a href="/Careers.dc.html">Careers</a>
+      <a href="/Contact.dc.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" tabindex="-1" class="hg404-main">
+  <div class="hg404-wrap">
+    <div class="hg404-code"><span aria-hidden="true"></span>Error 404</div>
+    <h1>Sorry, we can’t find that page</h1>
+    <p>The address may be mistyped, or the page may have moved. Head back to the home page, or get in touch and we’ll help you find what you need.</p>
+    <div class="hg404-actions">
+      <a class="hg404-btn hg404-btn-primary" href="/">Go to the home page</a>
+      <a class="hg404-btn hg404-btn-secondary" href="/Contact.dc.html">Contact us</a>
+    </div>
+  </div>
+</main>
+
+<footer class="hg404-footer hg-on-dark">
+  <div class="hg404-wrap">
+    <img src="/assets/logo/hg-logo-lockup-onDark.png" alt="HG Telecommunication">
+    <nav aria-label="Footer">
+      <a href="mailto:info@hg.com.pk">info@hg.com.pk</a>
+      <a href="tel:+92512726552">+92 51 2726552</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms &amp; Conditions</a>
+    </nav>
+    <div class="hg404-copy">HG TeleCommunication Pvt Ltd — Copyright © 2024 All rights reserved.</div>
+  </div>
+</footer>
+</body>
+</html>

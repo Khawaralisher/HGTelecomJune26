@@ -1,5 +1,79 @@
 // GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with `cd dc-runtime && bun run build`.
 "use strict";
+// ---- HG local patch (Dec 2026): apply the visitor's saved text size before
+// anything renders, so pages do not reflow after load. The A- / A / A+ control
+// lives in SiteFooter.dc.html and writes the same key. Allowed steps only.
+(() => {
+  try {
+    var v = parseFloat(window.localStorage.getItem("hg-font-scale"));
+    if ([0.875, 1, 1.125, 1.25, 1.5].indexOf(v) > -1 && v !== 1)
+      document.documentElement.style.setProperty("--hg-font-scale", String(v));
+  } catch (e) {
+  }
+})();
+// ---- HG local patch (Dec 2026): abbreviation tooltips (<abbr class="hg-abbr">).
+// CSS in tokens/a11y.css shows them on hover and focus. This adds tap-to-toggle
+// for touch screens, close on outside tap, Escape to dismiss, and keeps the
+// bubble inside the screen edges. Delegated on document, so it works for
+// markup React renders later and never touches React-owned attributes.
+(() => {
+  var OPEN = "data-hg-open", DISMISSED = "data-hg-dismissed";
+  function abbrOf(n) {
+    return n && n.closest ? n.closest(".hg-abbr") : null;
+  }
+  function place(a) {
+    var tip = a.querySelector(".hg-abbr-tip");
+    if (!tip) return;
+    a.style.removeProperty("--hg-tip-dx");
+    var r = tip.getBoundingClientRect(), vw = document.documentElement.clientWidth, dx = 0;
+    if (r.width < 2) return;
+    if (r.left < 8) dx = 8 - r.left;
+    else if (r.right > vw - 8) dx = vw - 8 - r.right;
+    if (dx) a.style.setProperty("--hg-tip-dx", Math.round(dx) + "px");
+  }
+  function closeAll(except) {
+    document.querySelectorAll(".hg-abbr[" + OPEN + "]").forEach(function (a) {
+      if (a !== except) a.removeAttribute(OPEN);
+    });
+  }
+  function show(a) {
+    a.removeAttribute(DISMISSED);
+    requestAnimationFrame(function () { place(a); });
+  }
+  document.addEventListener("mouseover", function (e) {
+    var a = abbrOf(e.target);
+    if (a && !a.contains(e.relatedTarget)) show(a);
+  });
+  document.addEventListener("focusin", function (e) {
+    var a = abbrOf(e.target);
+    if (a) show(a);
+  });
+  document.addEventListener("mouseout", function (e) {
+    var a = abbrOf(e.target);
+    if (a && !a.contains(e.relatedTarget)) a.removeAttribute(DISMISSED);
+  });
+  document.addEventListener("focusout", function (e) {
+    var a = abbrOf(e.target);
+    if (a) { a.removeAttribute(DISMISSED); a.removeAttribute(OPEN); }
+  });
+  document.addEventListener("click", function (e) {
+    var a = abbrOf(e.target);
+    // Inside a link (the header menu) a tap should just follow the link.
+    if (!a || a.closest("a")) { closeAll(null); return; }
+    if (a.hasAttribute(OPEN)) { a.removeAttribute(OPEN); a.setAttribute(DISMISSED, ""); }
+    else { closeAll(a); a.setAttribute(OPEN, ""); show(a); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    document.querySelectorAll(".hg-abbr").forEach(function (a) {
+      if (a.hasAttribute(OPEN) || a.matches(":hover") || a === document.activeElement) {
+        a.removeAttribute(OPEN);
+        a.setAttribute(DISMISSED, "");
+      }
+    });
+  });
+  window.addEventListener("resize", function () { closeAll(null); });
+})();
 (() => {
   var __defProp = Object.defineProperty;
   var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
@@ -41,7 +115,12 @@
     const close = src.lastIndexOf("</x-dc>");
     if (close === -1 || close < openMatch.index) return null;
     const template = src.slice(openMatch.index + openMatch[0].length, close);
-    const doc = new DOMParser().parseFromString(src, "text/html");
+    // HG local patch (Dec 2026): parse ONLY the <script data-dc-script> tag.
+    // Parsing the whole file made Chrome check the template's
+    // onClick="{{ ... }}" placeholders against the Content-Security-Policy
+    // and log one "inline event handler" violation per placeholder.
+    const scriptMatch = /<script\b[^>]*\bdata-dc-script\b[^>]*>[\s\S]*?<\/script>/i.exec(src.slice(close));
+    const doc = new DOMParser().parseFromString(scriptMatch ? scriptMatch[0] : "", "text/html");
     const scriptEl = doc.querySelector("script[data-dc-script]");
     const { props, preview } = parseDataProps(
       scriptEl?.getAttribute("data-props") ?? null
@@ -99,6 +178,11 @@
     html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before,
     html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before{animation:none;
       background:color-mix(in srgb,currentColor 8%,transparent)}
+    @media (prefers-reduced-motion: reduce){
+      html.sc-dc-streaming .sc-placeholder::before,
+      html.sc-dc-streaming .sc-interp.sc-missing::before,
+      .sc-pl,.sc-pl::before,.sc-pl::after{animation:none!important;transition:none!important}
+    }
     .sc-placeholder-error{padding:4px 8px;font:11px/1.4 ui-monospace,monospace;
       color:rgba(0,0,0,.7);word-break:break-word}
     .sc-interp.sc-missing{display:inline-block;width:2em;height:1em;overflow:hidden;

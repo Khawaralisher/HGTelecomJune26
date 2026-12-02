@@ -10,11 +10,11 @@
 <helmet>
   <link rel="stylesheet" href="_ds/hg-communication-design-system-e7295788-beb5-450f-a12b-213eea38d73b/styles.css">
 </helmet>
-<header style="position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.88); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--border-subtle);">
+<header style="position:sticky; top:0; z-index:50; background:#ffffff; border-bottom:1px solid var(--border-subtle);">
   <a href="#main-content" class="hg-skip-link">Skip to main content</a>
   <div style="max-width:1200px; margin:0 auto; padding:14px 24px; min-height:74px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between; gap:20px;">
 
-    <a href="index.html" style="display:inline-flex; align-items:center; flex:0 0 auto;">
+    <a href="index.html" style="display:inline-flex; align-items:center; flex:0 0 auto; color:var(--text-heading); background:#ffffff; border-radius:6px;">
       <img src="assets/logo/hg-logo-lockup-light.png" alt="HG Telecommunication" style="height:34px; width:auto; display:block;">
     </a>
 
@@ -39,8 +39,8 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 17H7A5 5 0 017 7h2M15 7h2a5 5 0 010 10h-2M8 12h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                   </span>
                   <span style="display:flex; flex-direction:column; gap:1px;">
-                    <span style="font-family:var(--font-heading); font-weight:600; font-size:14.5px; color:var(--text-heading);">Link Technology</span>
-                    <span style="font-family:var(--font-body); font-size:12px; color:var(--text-muted);">Global voice & data carrier</span>
+                    <span style="font-family:var(--font-heading); font-weight:600; font-size:calc(14.5px * var(--hg-font-scale, 1)); color:var(--text-heading);">Link Technology</span>
+                    <span style="font-family:var(--font-body); font-size:calc(12px * var(--hg-font-scale, 1)); color:var(--text-muted);">Global voice & data carrier</span>
                   </span>
                 </a>
                 <a href="Wavecomm.dc.html" aria-current="{{ compWaveCurrent }}" style="display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:10px; text-decoration:none;" style-hover="{{ dropHover }}">
@@ -48,8 +48,8 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12a7 7 0 0114 0M2 12a10 10 0 0120 0M8 12a4 4 0 018 0M12 20v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                   </span>
                   <span style="display:flex; flex-direction:column; gap:1px;">
-                    <span style="font-family:var(--font-heading); font-weight:600; font-size:14.5px; color:var(--text-heading);">Wavecomm Telecom</span>
-                    <span style="font-family:var(--font-body); font-size:12px; color:var(--text-muted);">FTTH home & business internet</span>
+                    <span style="font-family:var(--font-heading); font-weight:600; font-size:calc(14.5px * var(--hg-font-scale, 1)); color:var(--text-heading);">Wavecomm Telecom</span>
+                    <span style="font-family:var(--font-body); font-size:calc(12px * var(--hg-font-scale, 1)); color:var(--text-muted);"><abbr class="hg-abbr">FTTH<span class="hg-abbr-tip"><span class="hg-visually-hidden"> (</span>Fibre to the Home<span class="hg-visually-hidden">)</span></span></abbr> home & business internet</span>
                   </span>
                 </a>
               </div>
@@ -61,7 +61,7 @@
           </sc-for>
         </nav>
 
-        <a href="tel:+92512726552" style="display:inline-flex; align-items:center; gap:9px; min-height:46px; padding:13px 20px; box-sizing:border-box; border-radius:999px; background:var(--color-brand-text); color:#fff; font-family:var(--font-heading); font-weight:600; font-size:14.5px; letter-spacing:0.01em; text-decoration:none; white-space:nowrap; box-shadow:var(--shadow-xs); transition:background var(--dur-fast) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard);" style-hover="{{ callHover }}">
+        <a href="tel:+92512726552" style="display:inline-flex; align-items:center; gap:9px; min-height:46px; padding:13px 20px; box-sizing:border-box; border-radius:999px; background:var(--color-brand-text); color:#fff; font-family:var(--font-heading); font-weight:600; font-size:calc(14.5px * var(--hg-font-scale, 1)); letter-spacing:0.01em; text-decoration:none; white-space:nowrap; box-shadow:var(--shadow-xs); transition:background var(--dur-fast) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard);" style-hover="{{ callHover }}">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 4h3l1.5 5-2 1.5a12 12 0 005 5l1.5-2 5 1.5v3a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           +92 51 2726552
         </a>
@@ -81,13 +81,13 @@
         <sc-for list="{{ mobileTop }}" as="item" hint-placeholder-count="3">
           <a href="{{ item.href }}" aria-current="{{ item.current }}" style="{{ item.mStyle }}">{{ item.label }}</a>
         </sc-for>
-        <div style="margin:6px 0 2px; padding:0 4px; font-family:var(--font-heading); font-weight:700; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-faint);">Companies</div>
+        <div style="margin:6px 0 2px; padding:0 4px; font-family:var(--font-heading); font-weight:700; font-size:calc(11px * var(--hg-font-scale, 1)); letter-spacing:0.14em; text-transform:uppercase; color:var(--text-faint);">Companies</div>
         <a href="LinkTechnology.dc.html" aria-current="{{ mCompLinkCurrent }}" style="{{ mCompLink }}">Link Technology</a>
         <a href="Wavecomm.dc.html" aria-current="{{ mCompWaveCurrent }}" style="{{ mCompWave }}">Wavecomm Telecom</a>
         <sc-for list="{{ mobileBottom }}" as="item" hint-placeholder-count="2">
           <a href="{{ item.href }}" aria-current="{{ item.current }}" style="{{ item.mStyle }}">{{ item.label }}</a>
         </sc-for>
-        <a href="tel:+92512726552" style="margin-top:12px; display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:50px; padding:14px 0; box-sizing:border-box; border-radius:12px; background:var(--color-brand-text); color:#fff; font-family:var(--font-heading); font-weight:600; font-size:15px; text-decoration:none;">
+        <a href="tel:+92512726552" style="margin-top:12px; display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:50px; padding:14px 0; box-sizing:border-box; border-radius:12px; background:var(--color-brand-text); color:#fff; font-family:var(--font-heading); font-weight:600; font-size:calc(15px * var(--hg-font-scale, 1)); text-decoration:none;">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 4h3l1.5 5-2 1.5a12 12 0 005 5l1.5-2 5 1.5v3a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           Call +92 51 2726552
         </a>
@@ -113,21 +113,21 @@ class Component extends DCLogic {
     return {
       display: 'inline-flex', alignItems: 'center', gap: '6px',
       padding: '9px 16px', borderRadius: '999px',
-      fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: '14.5px',
+      fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: 'calc(14.5px * var(--hg-font-scale, 1))',
       letterSpacing: '0.01em', textDecoration: 'none', whiteSpace: 'nowrap', cursor: 'pointer',
       border: 'none',
-      color: active ? '#fff' : 'var(--text-body)',
+      color: active ? '#fff' : 'var(--text-heading)',
       background: active ? 'var(--color-brand-text)' : 'transparent',
       transition: 'background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard)'
     };
   }
   navHover(active) {
-    return active ? { background: 'var(--green-800)' } : { background: 'var(--green-50)', color: 'var(--color-brand-press)' };
+    return active ? { background: 'var(--green-800)', color: '#fff' } : { background: 'var(--green-50)', color: 'var(--green-800)' };
   }
   mLink(active) {
     return {
       display: 'block', padding: '13px 14px', borderRadius: '11px',
-      fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: '16px', textDecoration: 'none',
+      fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: 'calc(16px * var(--hg-font-scale, 1))', textDecoration: 'none',
       color: active ? 'var(--color-brand-press)' : 'var(--text-heading)',
       background: active ? 'var(--color-brand-subtle)' : 'transparent'
     };

@@ -88,3 +88,108 @@ button:focus:not(:focus-visible) {
 [tabindex="-1"]:focus:not(:focus-visible) {
   outline: none;
 }
+
+/* ------------------------------------------------------------
+   Abbreviation tooltips (FTTH, LDI, NOC, PTA)   WCAG 3.1.4 / 1.4.13
+   Markup:
+     <abbr class="hg-abbr" tabIndex="0">LDI<span class="hg-abbr-tip">
+       <span class="hg-visually-hidden"> (</span>Long Distance and
+       International<span class="hg-visually-hidden">)</span></span></abbr>
+   - The expansion is real text, so screen readers always read it.
+   - Shown on hover, on keyboard focus, and on tap ([data-hg-open],
+     set by the small script at the top of support.js).
+   - Escape hides it ([data-hg-dismissed]); the bubble itself can be
+     hovered without it closing; it never moves the page layout.
+   Do not add title="" as well: the browser would show a second tooltip.
+   ------------------------------------------------------------ */
+abbr.hg-abbr {
+  position: relative;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: help;
+  border-radius: 3px;
+}
+/* Closed: hidden visually, still in the accessibility tree. */
+.hg-abbr-tip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+/* Open. */
+.hg-abbr:hover .hg-abbr-tip,
+.hg-abbr:focus .hg-abbr-tip,
+.hg-abbr[data-hg-open] .hg-abbr-tip {
+  left: 50%;
+  top: calc(100% + 10px);
+  transform: translateX(calc(-50% + var(--hg-tip-dx, 0px)));
+  z-index: 100;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 32px));
+  height: auto;
+  margin: 0;
+  padding: 8px 12px;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+  background: var(--green-950);          /* white on #0B2A1A = 15.4:1 */
+  color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(11, 42, 26, 0.22);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(13.5px * var(--hg-font-scale, 1));
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;                  /* the hero badge is uppercase */
+  text-align: center;
+  cursor: default;
+}
+/* Invisible bridge so the pointer can travel onto the bubble (1.4.13). */
+.hg-abbr:hover .hg-abbr-tip::before,
+.hg-abbr:focus .hg-abbr-tip::before,
+.hg-abbr[data-hg-open] .hg-abbr-tip::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12px;
+  height: 12px;
+}
+/* Pointer arrow, kept over the word even when the bubble is nudged. */
+.hg-abbr:hover .hg-abbr-tip::after,
+.hg-abbr:focus .hg-abbr-tip::after,
+.hg-abbr[data-hg-open] .hg-abbr-tip::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: calc(50% - var(--hg-tip-dx, 0px));
+  width: 10px;
+  height: 10px;
+  background: var(--green-950);
+  transform: translateX(-50%) rotate(45deg);
+}
+/* Escape wins over hover/focus until the pointer or focus leaves
+   (doubled class = higher specificity than the open rules above). */
+.hg-abbr.hg-abbr[data-hg-dismissed] .hg-abbr-tip {
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.hg-abbr.hg-abbr[data-hg-dismissed] .hg-abbr-tip::before,
+.hg-abbr.hg-abbr[data-hg-dismissed] .hg-abbr-tip::after {
+  content: none;
+}

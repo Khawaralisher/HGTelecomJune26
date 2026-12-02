@@ -37,11 +37,19 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     animation-delay: 0s !important;
-    transition-duration: 0.001ms !important;
+    transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
     scroll-behavior: auto !important;
+  }
+  /* The runtime's loading shimmer (support.js BASE_CSS) is injected before
+     this sheet loads; name it explicitly so it never runs, even for one
+     iteration. support.js carries the same guard for the pre-CSS moment. */
+  html.sc-dc-streaming .sc-placeholder::before,
+  html.sc-dc-streaming .sc-interp.sc-missing::before,
+  .sc-pl, .sc-pl::before, .sc-pl::after {
+    animation: none !important;
   }
 }
