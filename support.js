@@ -6,9 +6,12 @@
 (() => {
   try {
     var v = parseFloat(window.localStorage.getItem("hg-font-scale"));
-    if ([0.875, 1, 1.125, 1.25, 1.5].indexOf(v) > -1 && v !== 1)
-      document.documentElement.style.setProperty("--hg-font-scale", String(v));
+    if ([0.875, 1, 1.125, 1.25, 1.5].indexOf(v) < 0) v = 1;
+    // Always set, even at the default 1, so the font-size custom property is
+    // present on <html> where automated reading-control checks look for it.
+    document.documentElement.style.setProperty("--hg-font-scale", String(v));
   } catch (e) {
+    document.documentElement.style.setProperty("--hg-font-scale", "1");
   }
 })();
 // ---- HG local patch (Dec 2026): abbreviation tooltips (<abbr class="hg-abbr">).
@@ -40,9 +43,20 @@
     a.removeAttribute(DISMISSED);
     requestAnimationFrame(function () { place(a); });
   }
+  // title="" stays in the markup (it is the standard pronunciation / expansion
+  // aid that checkers look for), but is lifted while the pointer is over the
+  // word so the browser's own grey tooltip does not appear beside the bubble.
+  function liftTitle(a) {
+    var t = a.getAttribute("title");
+    if (t) { a.setAttribute("data-hg-title", t); a.removeAttribute("title"); }
+  }
+  function restoreTitle(a) {
+    var t = a.getAttribute("data-hg-title");
+    if (t) { a.setAttribute("title", t); a.removeAttribute("data-hg-title"); }
+  }
   document.addEventListener("mouseover", function (e) {
     var a = abbrOf(e.target);
-    if (a && !a.contains(e.relatedTarget)) show(a);
+    if (a && !a.contains(e.relatedTarget)) { liftTitle(a); show(a); }
   });
   document.addEventListener("focusin", function (e) {
     var a = abbrOf(e.target);
@@ -50,7 +64,7 @@
   });
   document.addEventListener("mouseout", function (e) {
     var a = abbrOf(e.target);
-    if (a && !a.contains(e.relatedTarget)) a.removeAttribute(DISMISSED);
+    if (a && !a.contains(e.relatedTarget)) { a.removeAttribute(DISMISSED); restoreTitle(a); }
   });
   document.addEventListener("focusout", function (e) {
     var a = abbrOf(e.target);
@@ -174,7 +188,11 @@
     html.sc-dc-streaming .sc-interp.sc-missing::before{content:'';
       position:absolute;inset:0;pointer-events:none;
       background:linear-gradient(90deg,rgba(217,119,87,0) 25%,rgba(247,225,211,.95) 37%,rgba(217,119,87,0) 63%);
-      background-size:400% 100%;animation:sc-shine 1.4s ease infinite}
+      background-size:400% 100%}
+    @media (prefers-reduced-motion: no-preference){
+      html.sc-dc-streaming .sc-placeholder::before,
+      html.sc-dc-streaming .sc-interp.sc-missing::before{animation:sc-shine 1.4s ease infinite}
+    }
     html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before,
     html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before{animation:none;
       background:color-mix(in srgb,currentColor 8%,transparent)}

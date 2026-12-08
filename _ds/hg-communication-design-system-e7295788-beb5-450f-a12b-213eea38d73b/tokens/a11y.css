@@ -100,7 +100,9 @@ button:focus:not(:focus-visible) {
      set by the small script at the top of support.js).
    - Escape hides it ([data-hg-dismissed]); the bubble itself can be
      hovered without it closing; it never moves the page layout.
-   Do not add title="" as well: the browser would show a second tooltip.
+   title="" is kept on the <abbr> (the standard aid automated checkers
+   look for, WCAG 3.1.6); support.js lifts it while the pointer is over the
+   word so the browser's own tooltip does not appear beside the bubble.
    ------------------------------------------------------------ */
 abbr.hg-abbr {
   position: relative;
