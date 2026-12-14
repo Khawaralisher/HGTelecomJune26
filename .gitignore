@@ -1,5 +1,20 @@
-.thumbnail/
+# Only the live website belongs in this repo.
+# Working notes, reports, archives and tooling stay out.
+*.md
+*.pdf
+*.docx
+*.zip
+*.ps1
+*.log
+*.bak
+*.tmp
+.thumbnail
+.env*
+screenshots/
+tools/
+uploads/
+node_modules/
+.vscode/
 .DS_Store
 Thumbs.db
-node_modules/
-hg-deploy.zip
+desktop.ini

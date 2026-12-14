@@ -25,6 +25,17 @@ RedirectMatch 404 /\.(git|gitignore|env|svn|DS_Store)
 RedirectMatch 404 ^/(README\.md|\.thumbnail|tools/|screenshots/|uploads/)
 RedirectMatch 404 \.(md|zip|ps1|docx)$
 
+#    Old page addresses (December 2026): the pages were renamed from
+#    About.dc.html etc. to plain lowercase about.html etc. Permanent
+#    redirects keep search results, bookmarks and shared links working.
+#    (The building blocks SiteHeader.dc.html etc. keep their names.)
+RedirectMatch 301 (?i)^/about\.dc\.html$          /about.html
+RedirectMatch 301 (?i)^/services\.dc\.html$       /services.html
+RedirectMatch 301 (?i)^/wavecomm\.dc\.html$       /wavecomm.html
+RedirectMatch 301 (?i)^/linktechnology\.dc\.html$ /linktechnology.html
+RedirectMatch 301 (?i)^/careers\.dc\.html$        /careers.html
+RedirectMatch 301 (?i)^/contact\.dc\.html$        /contact.html
+
 # ---------------------------------------------------------------------
 # 2. Branded "page not found" page (Step 1e)
 # ---------------------------------------------------------------------
